@@ -1,0 +1,76 @@
+<%- include('../partials/head') %>
+<body class="min-h-screen bg-gradient-to-br from-rose-50 via-gray-50 to-orange-50 text-gray-800">
+  <%- include('../partials/nav') %>
+
+  <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:py-16">
+    <div class="overflow-hidden rounded-3xl bg-white shadow-xl shadow-rose-900/10 md:grid md:grid-cols-2">
+      <section class="relative overflow-hidden bg-gradient-to-br from-red-600 to-rose-500 p-8 text-white sm:p-10">
+        <div class="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/10"></div>
+        <div class="absolute -bottom-16 -left-12 h-56 w-56 rounded-full bg-white/10"></div>
+
+        <div class="relative flex h-full flex-col justify-between">
+          <div>
+            <p class="mb-8 inline-flex rounded-full bg-white/15 px-3 py-1 text-sm font-medium">
+              Welcome back
+            </p>
+            <h1 class="text-4xl font-bold leading-tight sm:text-5xl">
+              Your next stay is just around the corner.
+            </h1>
+            <p class="mt-4 max-w-sm text-base leading-7 text-rose-50">
+              Sign in to pick up where you left off and keep planning your next trip.
+            </p>
+          </div>
+          <p class="mt-12 text-sm text-rose-100">Good to have you back.</p>
+        </div>
+      </section>
+
+      <section class="p-6 sm:p-10">
+        <div class="mb-8">
+          <p class="text-sm font-semibold uppercase tracking-wider text-red-500">Sign in</p>
+          <h2 class="mt-2 text-3xl font-bold text-gray-900">Login to Airbnb</h2>
+          <p class="mt-2 text-sm text-gray-500">Enter your account details to continue.</p>
+        </div>
+
+        <form action="/login" method="POST" class="space-y-5">
+          <%- include('../partials/errorsMsg') %>
+          <div>
+            <label for="email" class="mb-2 block text-sm font-medium text-gray-700">Email</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              value = "<%= oldInput.email ? oldInput.email : '' %>"
+              placeholder="Enter your email"
+              required
+              class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:ring-4 focus:ring-red-100"
+            />
+          </div>
+
+          <div>
+            <label for="password" class="mb-2 block text-sm font-medium text-gray-700">Password</label>
+            <input
+              id="password"
+              type="password"
+              name="password"
+              placeholder="Enter your password"
+              required
+              class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:ring-4 focus:ring-red-100"
+            />
+          </div>
+
+          <input
+            type="submit"
+            value="Login"
+            class="w-full cursor-pointer rounded-xl bg-red-600 py-3.5 font-semibold text-white shadow-lg shadow-red-600/20 transition hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-200"
+          />
+        </form>
+
+        <p class="mt-6 text-center text-sm text-gray-500">
+          New here?
+          <a href="/signup" class="font-semibold text-red-600 transition hover:text-red-700">Create an account</a>
+        </p>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

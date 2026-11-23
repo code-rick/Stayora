@@ -1,0 +1,137 @@
+<%- include('../partials/head') %>
+<body class="min-h-screen bg-gradient-to-br from-rose-50 via-gray-50 to-orange-50 text-gray-800">
+  <%- include('../partials/nav') %>
+
+  <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:py-16">
+    <div class="overflow-hidden rounded-3xl bg-white shadow-xl shadow-rose-900/10 md:grid md:grid-cols-[0.8fr_1.2fr]">
+      <section class="relative overflow-hidden bg-gradient-to-br from-red-600 to-rose-500 p-8 text-white sm:p-10">
+        <div class="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/10"></div>
+        <div class="absolute -bottom-16 -left-12 h-56 w-56 rounded-full bg-white/10"></div>
+        <div class="relative">
+          <p class="mb-8 inline-flex rounded-full bg-white/15 px-3 py-1 text-sm font-medium">
+            Host dashboard
+          </p>
+          <h1 class="text-3xl font-bold leading-tight sm:text-4xl">
+            <%= editing ? "Edit" : "Register" %> your home
+          </h1>
+          <p class="mt-4 leading-7 text-rose-50">
+            Share the details of your place and help guests find their next stay.
+          </p>
+          <div class="mt-10 rounded-2xl border border-white/20 bg-white/10 p-4">
+            <p class="text-sm font-semibold">A great listing starts with the details</p>
+            <p class="mt-1 text-sm leading-6 text-rose-100">Add a clear name, location, price, and description for your home.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="p-6 sm:p-10">
+        <div class="mb-8">
+          <p class="text-bg font-semibold uppercase tracking-wider text-red-500">Home details</p>
+          <h2 class="mt-2 text-2xl font-bold text-gray-900">Your home on Airbnb</h2>
+          <p class="mt-2 text-sm text-gray-500">Complete the form below to continue.</p>
+        </div>
+
+        <form action="/host/<%=editing ? "edit-home" : "add-home" %>" method="POST" enctype = "multipart/form-data" class="space-y-5">
+          <input
+            type="hidden"
+            name="homeId"
+            value="<%= editing ? home._id : '' %>"
+          />
+
+          <div>
+            <label for="houseName" class="mb-2 block text-sm font-medium text-gray-700">Home name</label>
+            <input
+              id="houseName"
+              type="text"
+              name="houseName"
+              value="<%= editing ? home.houseName : ''%>"
+              placeholder="Enter your house name"
+              required
+              class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:ring-4 focus:ring-red-100"
+            />
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="price" class="mb-2 block text-sm font-medium text-gray-700">Price per night</label>
+              <input
+                id="price"
+                type="text"
+                name="price"
+                value="<%= editing ? home.price : ''%>"
+                placeholder="Enter your house price"
+                required
+                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:ring-4 focus:ring-red-100"
+              />
+            </div>
+            <div>
+              <label for="rating" class="mb-2 block text-sm font-medium text-gray-700">Rating</label>
+              <input
+                id="rating"
+                type="text"
+                name="rating"
+                value="<%= editing ? home.rating : ''%>"
+                placeholder="Enter your house rating"
+                required
+                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:ring-4 focus:ring-red-100"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="location" class="mb-2 block text-sm font-medium text-gray-700">Location</label>
+            <input
+              id="location"
+              type="text"
+              name="location"
+              value="<%= editing ? home.location : ''%>"
+              placeholder="Enter your house location"
+              required
+              class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:ring-4 focus:ring-red-100"
+            />
+          </div>
+
+          <div>
+            <label for="photo" class="mb-2 block text-sm font-medium text-gray-700">Photo URL</label>
+            <input
+              id="photo"
+              type="file"
+              name="photo"
+              //multiple
+              accept="image/*" //"image/png, image/jpeg, image/jpg"
+              class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:ring-4 focus:ring-red-100"
+            />
+          </div>
+          <div>
+            <label for="rules" class="mb-2 block text-sm font-medium text-gray-700">Rules</label>
+            <input
+              id="rules"
+              type="file"
+              name="rules"
+              accept=".pdf" 
+              class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:ring-4 focus:ring-red-100"
+            />
+          </div>
+
+          <div>
+            <label for="description" class="mb-2 block text-sm font-medium text-gray-700">Description</label>
+            <textarea
+              id="description"
+              name="description"
+              placeholder="Enter a description for your house"
+              required
+              class="min-h-32 w-full resize-y rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:ring-4 focus:ring-red-100"
+            ><%= editing ? home.description : ''%></textarea>
+          </div>
+
+          <input
+            type="submit"
+            value="<%=editing ? "Edit Home" : "Add Home"%>"
+            class="w-full cursor-pointer rounded-xl bg-red-600 py-3.5 font-semibold text-white shadow-lg shadow-red-600/20 transition hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-200"
+          />
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

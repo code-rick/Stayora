@@ -1,0 +1,132 @@
+<%- include('../partials/head') %>
+<body class="min-h-screen bg-gradient-to-br from-rose-50 via-gray-50 to-orange-50 text-gray-800">
+  <%- include('../partials/nav') %>
+
+  <main class="mx-auto max-w-5xl px-4 py-10 sm:px-6 lg:py-16">
+    <div class="overflow-hidden rounded-3xl bg-white shadow-xl shadow-rose-900/10 md:grid md:grid-cols-2">
+      <section class="relative overflow-hidden bg-gradient-to-br from-red-600 to-rose-500 p-8 text-white sm:p-10">
+        <div class="absolute -right-12 -top-12 h-48 w-48 rounded-full bg-white/10"></div>
+        <div class="absolute -bottom-16 -left-12 h-56 w-56 rounded-full bg-white/10"></div>
+
+        <div class="relative flex h-full flex-col justify-between">
+          <div>
+            <p class="mb-8 inline-flex rounded-full bg-white/15 px-3 py-1 text-sm font-medium">
+              Your next stay starts here
+            </p>
+            <h1 class="text-4xl font-bold leading-tight sm:text-5xl">
+              Find a place to feel at home.
+            </h1>
+            <p class="mt-4 max-w-sm text-base leading-7 text-rose-50">
+              Create an account to discover unique stays and plan your next trip.
+            </p>
+          </div>
+          <p class="mt-12 text-sm text-rose-100">Simple stays. Memorable moments.</p>
+        </div>
+      </section>
+
+      <section class="p-6 sm:p-10">
+        <div class="mb-8">
+          <p class="text-sm font-semibold uppercase tracking-wider text-red-500">Get started</p>
+          <h2 class="mt-2 text-3xl font-bold text-gray-900">Create your account</h2>
+          <p class="mt-2 text-sm text-gray-500">Fill in your details to join the community.</p>
+        </div>
+
+        <form action="/signup" method="POST" class="space-y-5">
+
+          <%- include('../partials/errorsMsg') %>
+
+         
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="firstName" class="mb-2 block text-sm font-medium text-gray-700">First name</label>
+              <input
+                id="firstName"
+                type="text"
+                name="firstName"
+                value = "<%= oldInput.firstName ? oldInput.firstName : '' %>"
+                placeholder="Enter your First Name"
+                required
+                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:ring-4 focus:ring-red-100"
+              />
+            </div>
+            <div>
+              <label for="lastName" class="mb-2 block text-sm font-medium text-gray-700">Last name</label>
+              <input
+                id="lastName"
+                type="text"
+                name="lastName"
+                value = "<%= oldInput.lastName ? oldInput.lastName : '' %>"
+                placeholder="Enter your Last Name"
+                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:ring-4 focus:ring-red-100"
+              />
+            </div>
+          </div>
+
+          <div>
+            <label for="email" class="mb-2 block text-sm font-medium text-gray-700">Email address</label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              value = "<%= oldInput.email ? oldInput.email : '' %>"
+              placeholder="test@example.com"
+              required
+              class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:ring-4 focus:ring-red-100"
+            />
+          </div>
+
+          <div class="grid gap-5 sm:grid-cols-2">
+            <div>
+              <label for="password" class="mb-2 block text-sm font-medium text-gray-700">Password</label>
+              <input
+                id="password"
+                type="password"
+                name="password"
+                placeholder="Enter your password"
+                required
+                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:ring-4 focus:ring-red-100"
+              />
+            </div>
+            <div>
+              <label for="confirmPassword" class="mb-2 block text-sm font-medium text-gray-700">Confirm password</label>
+              <input
+                id="confirmPassword"
+                type="password"
+                name="confirmPassword"
+                placeholder="Confirm your password"
+                required
+                class="w-full rounded-xl border border-gray-200 bg-gray-50 px-4 py-3 text-gray-900 outline-none transition placeholder:text-gray-400 focus:border-red-400 focus:bg-white focus:ring-4 focus:ring-red-100"
+              />
+            </div>
+          </div>
+
+          <fieldset>
+            <legend class="mb-2 block text-sm font-medium text-gray-700">I want to join as</legend>
+            <div class="grid grid-cols-2 gap-3">
+              <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-gray-200 p-3 transition hover:border-red-300 hover:bg-rose-50">
+                <input type="radio" name="userType" value="guest" class="h-4 w-4 accent-red-600" <%= oldInput.userType === 'guest' ? 'checked' : '' %>>
+                <span class="text-sm font-medium text-gray-700">Guest</span>
+              </label>
+              <label class="flex cursor-pointer items-center gap-3 rounded-xl border border-gray-200 p-3 transition hover:border-red-300 hover:bg-rose-50">
+                <input type="radio" name="userType" value="host" class="h-4 w-4 accent-red-600" <%= oldInput.userType === 'host' ? 'checked' : '' %>>
+                <span class="text-sm font-medium text-gray-700">Host</span>
+              </label>
+            </div>
+          </fieldset>
+
+          <label class="flex cursor-pointer items-start gap-3 text-sm leading-6 text-gray-600">
+            <input type="checkbox" name="terms" required class="mt-1 h-4 w-4 rounded accent-red-600" />
+            <span>I agree to the terms and conditions</span>
+          </label>
+
+          <input
+            type="submit"
+            value="Create account"
+            class="w-full cursor-pointer rounded-xl bg-red-600 py-3.5 font-semibold text-white shadow-lg shadow-red-600/20 transition hover:bg-red-700 focus:outline-none focus:ring-4 focus:ring-red-200"
+          />
+        </form>
+      </section>
+    </div>
+  </main>
+</body>
+</html>

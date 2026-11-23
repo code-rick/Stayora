@@ -1,0 +1,163 @@
+<header class="relative z-20 border-b border-rose-900/10 bg-gradient-to-r from-rose-700 via-red-600 to-orange-500 text-white shadow-lg shadow-rose-950/10">
+  <nav class="container mx-auto grid w-full max-w-none grid-cols-[auto_minmax(0,1fr)_auto] items-center gap-2 px-3 py-3 sm:gap-3 sm:px-5 md:gap-x-2 md:gap-y-3 md:px-4 lg:grid-cols-[auto_minmax(14rem,1fr)_auto_auto] lg:gap-4 lg:gap-y-0">
+    <a
+      href="/"
+      aria-label="airbnb home"
+      class="<%= currentPage === 'index' ? 'bg-white/20 text-white' : 'text-white hover:bg-white/10' %> inline-flex shrink-0 items-center gap-1 rounded-2xl px-1 py-2 transition duration-200 focus:outline-none focus:ring-2 focus:ring-white/80 sm:gap-2 sm:px-2 lg:px-3"
+    >
+      <span class="grid h-9 w-9 place-items-center rounded-xl bg-white text-rose-600 shadow-sm">
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-5 w-5" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.8 12 4l8.5 6.8M5.5 9.2V20h13V9.2M9 20v-6h6v6" />
+        </svg>
+      </span>
+      <span class="text-base font-bold tracking-tight lg:text-lg">airbnb</span>
+    </a>
+
+    <div role="search" class="col-start-2 row-start-1 flex min-w-0 justify-center lg:col-span-1 lg:row-auto lg:mx-0">
+      <label for="nav-search" class="sr-only">Search stays</label>
+      <div class="flex w-full max-w-md rounded-2xl bg-white p-1 shadow-md shadow-rose-950/10 ring-1 ring-white/40 transition focus-within:ring-4 focus-within:ring-white/25">
+        <input
+          id="nav-search"
+          type="search"
+          placeholder="Search stays"
+          class="min-w-0 flex-1 rounded-xl bg-transparent px-2 py-2 text-xs text-gray-800 outline-none placeholder:text-gray-400 sm:px-3 lg:text-sm"
+        />
+        <button
+          type="button"
+          aria-label="Search"
+          class="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-rose-600 text-white transition hover:bg-rose-700 focus:outline-none focus:ring-2 focus:ring-rose-300"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="h-5 w-5" aria-hidden="true">
+            <circle cx="11" cy="11" r="7" />
+            <path stroke-linecap="round" d="m20 20-4-4" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="hidden min-w-0 flex-1 items-center justify-between gap-1 lg:order-none lg:flex xl:gap-2">
+     <% if (isLoggedin === true) { %>
+        <% if (user && user.userType === 'guest') { %>
+          <a
+            href="/homes"
+            class="<%= currentPage === 'home' ? 'bg-white/20 text-white' : 'text-white/90 hover:bg-white/10 hover:text-white' %> inline-flex items-center gap-1 whitespace-nowrap rounded-xl px-1 py-2 text-[10px] font-medium transition focus:outline-none focus:ring-2 focus:ring-white/70 sm:px-1.5 lg:gap-1.5 lg:px-2 lg:text-xs xl:gap-2 xl:px-3 xl:text-sm"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4 shrink-0" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.8 12 4l8.5 6.8M5.5 9.2V20h13V9.2M9 20v-6h6v6" />
+            </svg>
+            Homes List
+          </a>
+        
+          <a
+            href="/favourites"
+            class="<%= currentPage === 'favourites' ? 'bg-white/20 text-white' : 'text-white/90 hover:bg-white/10 hover:text-white' %> inline-flex items-center gap-1 whitespace-nowrap rounded-xl px-1 py-2 text-[10px] font-medium transition focus:outline-none focus:ring-2 focus:ring-white/70 sm:px-1.5 lg:gap-1.5 lg:px-2 lg:text-xs xl:gap-2 xl:px-3 xl:text-sm"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4 shrink-0" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M20.8 8.8c0 5.2-8.8 10-8.8 10s-8.8-4.8-8.8-10a4.6 4.6 0 0 1 8.8-1.9 4.6 4.6 0 0 1 8.8 1.9Z" />
+            </svg>
+            My Favourites
+          </a>
+          <a
+            href="/bookings"
+            class="<%= currentPage === 'bookings' ? 'bg-white/20 text-white' : 'text-white/90 hover:bg-white/10 hover:text-white' %> inline-flex items-center gap-1 whitespace-nowrap rounded-xl px-1 py-2 text-[10px] font-medium transition focus:outline-none focus:ring-2 focus:ring-white/70 sm:px-1.5 lg:gap-1.5 lg:px-2 lg:text-xs xl:gap-2 xl:px-3 xl:text-sm"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4 shrink-0" aria-hidden="true">
+              <rect x="4" y="5" width="16" height="16" rx="2" />
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 3v4m8-4v4M4 10h16m-11 4h2m3 0h2m-7 4h2" />
+            </svg>
+            Bookings
+          </a>
+        <% }else{ %>
+        <a
+          href="/host/add-home"
+          class="<%= currentPage === 'addHome' ? 'bg-white/20 text-white' : 'text-white/90 hover:bg-white/10 hover:text-white' %> inline-flex items-center gap-1 whitespace-nowrap rounded-xl px-1 py-2 text-[10px] font-medium transition focus:outline-none focus:ring-2 focus:ring-white/70 sm:px-1.5 lg:gap-1.5 lg:px-2 lg:text-xs xl:gap-2 xl:px-3 xl:text-sm"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4 shrink-0" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 5v14m-7-7h14" />
+          </svg>
+          Add Home
+        </a>
+        <a
+          href="/host/host-home-list"
+          class="<%= currentPage === 'hostHomes' ? 'bg-white/20 text-white' : 'text-white/90 hover:bg-white/10 hover:text-white' %> inline-flex items-center gap-1 whitespace-nowrap rounded-xl px-1 py-2 text-[10px] font-medium transition focus:outline-none focus:ring-2 focus:ring-white/70 sm:px-1.5 lg:gap-1.5 lg:px-2 lg:text-xs xl:gap-2 xl:px-3 xl:text-sm"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4 shrink-0" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3.5 10.8 12 4l8.5 6.8M5.5 9.2V20h13V9.2M9 20v-6h6v6" />
+          </svg>
+          Host Homes
+        </a>
+      <% } %>
+    </div>
+    <% } %>
+
+    <div class="ml-auto hidden shrink-0 items-center gap-2 lg:order-none lg:flex">
+      <% if (isLoggedin) { %>
+        <form action="/logout" method="POST">
+          <button
+            type="submit"
+            class="inline-flex items-center gap-2 px-3 py-2 text-sm font-semibold text-white/90 transition hover:text-white focus:outline-none focus:underline focus:underline-offset-4"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M10 17l5-5-5-5m5 5H3m9-9h6a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2h-6" />
+            </svg>
+            Logout
+          </button>
+        </form>
+      <% } else { %>
+        <a
+          href="/login"
+          class="<%= currentPage === 'login' ? 'bg-white/20 text-white shadow-sm' : 'text-white/90 hover:text-white hover:underline hover:underline-offset-4' %> inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-medium transition focus:outline-none focus:ring-2 focus:ring-white/70"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
+            <circle cx="12" cy="8" r="3.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 20a7 7 0 0 1 14 0" />
+          </svg>
+          Login
+        </a>
+        <a
+          href="/signup"
+          class="<%= currentPage === 'signup' ? 'bg-white text-rose-800 shadow-md ring-2 ring-white/40' : 'text-white/90 hover:text-white hover:underline hover:underline-offset-4' %> inline-flex items-center gap-2 whitespace-nowrap rounded-xl px-3 py-2 text-sm font-bold transition focus:outline-none focus:ring-2 focus:ring-white/70"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" class="h-4 w-4" aria-hidden="true">
+            <circle cx="9" cy="8" r="3.5" />
+            <path stroke-linecap="round" stroke-linejoin="round" d="M2.5 20a6.5 6.5 0 0 1 13 0m4-11v6m-3-3h6" />
+          </svg>
+          Sign Up
+        </a>
+      <% } %>
+    </div>
+
+    <details class="group relative col-start-3 row-start-1 lg:hidden">
+        <summary
+          aria-label="Toggle navigation menu"
+          aria-controls="mobile-navigation"
+          class="inline-flex h-11 cursor-pointer list-none items-center justify-center gap-2 rounded-xl border border-white/30 bg-white/10 px-3 text-sm font-medium hover:bg-white/20 focus:outline-none focus:ring-2 focus:ring-white/80 [&::-webkit-details-marker]:hidden"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+          <span>Menu</span>
+        </summary>
+        <div id="mobile-navigation" class="absolute right-0 top-full z-50 mt-2 max-h-[calc(100vh-6rem)] w-72 max-w-[calc(100vw-1.5rem)] overflow-y-auto rounded-2xl border border-gray-100 bg-white p-2 text-gray-800 shadow-2xl sm:w-80">
+          <% if (isLoggedin === true && user && user.userType === 'guest') { %>
+            <a href="/homes" class="<%= currentPage === 'home' ? 'bg-rose-50 text-rose-700' : 'text-gray-700 hover:bg-gray-50' %> block rounded-xl px-4 py-3 text-sm font-medium">Homes List</a>
+            <a href="/favourites" class="<%= currentPage === 'favourites' ? 'bg-rose-50 text-rose-700' : 'text-gray-700 hover:bg-gray-50' %> block rounded-xl px-4 py-3 text-sm font-medium">My Favourites</a>
+            <a href="/bookings" class="<%= currentPage === 'bookings' ? 'bg-rose-50 text-rose-700' : 'text-gray-700 hover:bg-gray-50' %> block rounded-xl px-4 py-3 text-sm font-medium">Bookings</a>
+          <% } else if (isLoggedin === true && user && user.userType === 'host') { %>
+            <a href="/host/add-home" class="<%= currentPage === 'addHome' ? 'bg-rose-50 text-rose-700' : 'text-gray-700 hover:bg-gray-50' %> block rounded-xl px-4 py-3 text-sm font-medium">Add Home</a>
+            <a href="/host/host-home-list" class="<%= currentPage === 'hostHomes' ? 'bg-rose-50 text-rose-700' : 'text-gray-700 hover:bg-gray-50' %> block rounded-xl px-4 py-3 text-sm font-medium">Host Homes</a>
+          <% } %>
+          <div class="mt-2 border-t border-gray-100 pt-2">
+            <% if (isLoggedin) { %>
+              <form action="/logout" method="POST">
+                <button type="submit" class="block w-full rounded-xl px-4 py-3 text-left text-sm font-semibold text-rose-700 hover:bg-rose-50">Logout</button>
+              </form>
+            <% } else { %>
+              <a href="/login" class="<%= currentPage === 'login' ? 'bg-rose-50 text-rose-700' : 'text-gray-700 hover:bg-gray-50' %> block rounded-xl px-4 py-3 text-sm font-medium">Login</a>
+              <a href="/signup" class="<%= currentPage === 'signup' ? 'bg-rose-700 text-white' : 'text-rose-700 hover:bg-rose-50' %> mt-1 block rounded-xl px-4 py-3 text-sm font-semibold">Sign Up</a>
+            <% } %>
+          </div>
+        </div>
+    </details>
+  </nav>
+</header>

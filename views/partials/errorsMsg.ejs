@@ -1,0 +1,10 @@
+<% if(typeof errorMessages !== 'undefined' && errorMessages && errorMessages.length > 0) { %>
+
+              <div class="rounded-lg bg-red-100 p-4">
+                <ul class="list-disc space-y-1 pl-5 text-sm text-red-700">
+                  <% errorMessages.forEach(error=> { %>
+                    <li><%= error %></li>
+                  <% }); %>
+                </ul>
+              </div>
+            <%}%>

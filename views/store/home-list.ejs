@@ -1,0 +1,53 @@
+<%- include('../partials/head') %>
+<body class="min-h-screen bg-gray-100 text-gray-800">
+<%- include('../partials/nav') %>
+
+  <main class="container mx-auto mt-10 max-w-5xl px-4 pb-10">
+    <h1 class="mb-8 text-center text-3xl font-bold text-gray-800">Your registered homes</h1>
+    <% if (registeredHomes.length === 0) { %>
+     <ul>
+      <li class="flex flex-col items-center gap-4 rounded-lg bg-white p-8 text-center shadow-md">
+        <p class="text-lg text-gray-600">No homes registered yet.</p>
+        <a href="/host/add-home" class="inline-block rounded bg-red-500 px-5 py-2 text-white transition duration-300 hover:bg-red-600">Register a home</a>
+      </li>
+    </ul>
+    <% } else { %>
+      <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        <% registeredHomes.forEach(home => { %>
+          <li class="overflow-hidden rounded-lg bg-white shadow-md">
+            <img src="<%= home.photo %>" alt="<%= home.houseName %>" loading="lazy" class="h-56 w-full object-cover" />
+            <div class="p-5">
+              <div class="flex items-start justify-between gap-3">
+                <h2 class="text-xl font-bold text-gray-900"><%= home.houseName %></h2>
+                <p class="shrink-0 text-right font-semibold text-gray-900">₹<%= home.price %><span class="block text-sm font-normal text-gray-500">per night</span></p>
+              </div>
+              <dl class="mt-4 grid grid-cols-2 gap-4 border-t border-gray-200 pt-4">
+                <div>
+                  <dt class="text-sm text-gray-500">Location</dt>
+                  <dd class="mt-1 font-medium text-gray-800"><%= home.location %></dd>
+                </div>
+                <div>
+                  <dt class="text-sm text-gray-500">Rating</dt>
+                  <dd class="mt-1 font-medium text-gray-800"><span class="text-amber-500">★</span> <%= home.rating %> / 5</dd>
+                </div>
+              </dl>
+              <div class="mt-4 flex items-center gap-3">
+                <button class="flex-1 rounded bg-blue-500 px-3 py-2 text-white transition duration-300 hover:bg-blue-800" onclick="window.location.href='/homes/<%= home._id %>'">Details</button>
+                <%- include('../partials/favourite',{home: home}) %>
+              </div>
+            </div>
+          </li>
+        <% }) %>
+      </ul>
+    <% } %>
+  </main>
+</body>
+</html>/
+
+
+
+
+
+
+
+
