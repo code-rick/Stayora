@@ -10,7 +10,7 @@ exports.getIndex = (req,res,next)=>{
     res.render('store/index',
       {
         registeredHomes,
-        pageTitle:'airbnb Home',
+        pageTitle:'Stayora Home',
         currentPage:'index',
         isLoggedin : req.isLoggedIn,
         user: req.session.user
