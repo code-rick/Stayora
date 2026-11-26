@@ -7,7 +7,7 @@ const session = require('express-session');
 const MongoDBStore = require('connect-mongodb-session')(session);
 const multer = require('multer');
 //Local Modules
-// const DB_PATH = "mongodb+srv://root:860451H@haseeb.29xlrzj.mongodb.net/airbnb"
+
 const storeRouter = require('./Routes/storeRouter');
 const {hostRouter} = require('./Routes/hostRouter');
 const authRouter = require('./Routes/authRouter');
