@@ -7,13 +7,13 @@ const session = require('express-session');
 const MongoDBStore = require('connect-mongodb-session')(session);
 const multer = require('multer');
 //Local Modules
-const DB_PATH = "mongodb+srv://root:860451H@haseeb.29xlrzj.mongodb.net/airbnb"
+// const DB_PATH = "mongodb+srv://root:860451H@haseeb.29xlrzj.mongodb.net/airbnb"
 const storeRouter = require('./Routes/storeRouter');
 const {hostRouter} = require('./Routes/hostRouter');
 const authRouter = require('./Routes/authRouter');
 const rootDir = require('./utils/pathUtil')
-const errorController = require('./Controller/error')
-
+const errorController = require('./Controller/error');
+const { configs } =  require('./config/config.js')
 
 
 
@@ -23,7 +23,7 @@ app.set('view engine','ejs');
 app.set('views','views');
 
 const store = new MongoDBStore({
-  uri: DB_PATH,
+  uri: configs.dbPath,
   collection: 'sessions'
 });
 store.on('error', (err) => {
@@ -107,13 +107,13 @@ app.use("/host",hostRouter);
 app.use(errorController.pageNotFound);
 
 
-const PORT = 3001;
-mongoose.connect(DB_PATH).then(()=>{
-    console.log("Connected to mongodb.")
-    app.listen(PORT,()=>{
-    console.log(`Server is running on address http://localhost:${PORT}`)
-})
-}).catch((err)=>{
-  console.log("Error while connecting to mongodb:",err)
-})
-
+// const PORT = 3001;
+// mongoose.connect(DB_PATH).then(()=>{
+//     console.log("Connected to mongodb.")
+//     app.listen(PORT,()=>{
+//     console.log(`Server is running on address http://localhost:${PORT}`)
+// })
+// }).catch((err)=>{
+//   console.log("Error while connecting to mongodb:",err)
+// })
+module.exports = app
