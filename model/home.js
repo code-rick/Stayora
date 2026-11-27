@@ -14,7 +14,12 @@ const homeSchema =  mongoose.Schema({
     type:Number,
     required:true},
   photo:String,
-  description:String
+  description:String,
+  owner:[{
+      type:mongoose.Schema.Types.ObjectId,
+      ref:'user',
+      required:true
+    }],
 });
 // homeSchema.pre('findOneAndDelete', async function () {
 //   const homeId = this.getQuery()._id;

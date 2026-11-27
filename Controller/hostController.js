@@ -23,19 +23,23 @@ exports.postAddHome=(req,res,next)=>{
     location,
     rating,
     photo,
-    description
+    description,
+    owner:req.session.user._id
   });
   home.save().then(()=>{
     console.log("House is successfully saved.");
   res.redirect('/host/host-home-list');
   }).catch((err)=>{
     console.log("Error while reading from database: ",err);
+    next(err);
    })
   
 };
 
 exports.getHostHomes = (req,res,next)=>{
-  Home.find().then((registeredHomes)=>{
+  Home.find({
+    owner:req.session.user._id
+  }).then((registeredHomes)=>{
     res.render('host/host-home-list',{
       registeredHomes,
       pageTitle:'Host Homes',
@@ -45,13 +49,18 @@ exports.getHostHomes = (req,res,next)=>{
   });
   }).catch((err)=>{
     console.log("Error while reading from database: ",err);
+    next(err);
   })
 };
 
 exports.getEditHome = (req,res,next)=>{
   const homeId = req.params.homeId;
   const editing = req.query.editing === 'true';
-  Home.findById(homeId).then((home)=>{       
+  Home.findOne({
+    _id: homeId,
+    owner: req.session.user._id
+
+  }).then((home)=>{       
     ;       
     if(!home){
       console.log("Home not found");
@@ -67,7 +76,8 @@ exports.getEditHome = (req,res,next)=>{
       })
     }
   }).catch(err=>{
-    console.log("Error while editing:",err)
+    console.log("Error while editing:",err);
+    next(err)
   })
 };
 exports.postEditHome=(req,res,next)=>{
@@ -94,15 +104,19 @@ exports.postEditHome=(req,res,next)=>{
   })
 }).catch((err)=>{
     console.log("Error while reading from database: ",err);
+    next(err);
   })
 };
 
 exports.postDeleteHome=(req,res,next)=>{
   const homeId = req.params.homeId;
   console.log("Came delete home :",homeId);
-  Home.findByIdAndDelete(homeId).then(()=>{
+  Home.findOneAndDelete({
+    _id:homeId,
+    owner: req.session.user._id
+  }).then(()=>{
     console.log("House is successfully deleted.");
-      res.redirect('/host/host-home-list');
+    res.redirect('/host/host-home-list');
   }).catch((err)=>{
     console.log("Error while reading from database: ",err);
   })
