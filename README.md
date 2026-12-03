@@ -1,6 +1,6 @@
 # Stayora – Property Rental & Listing Management Platform	                       Jun. 2026 – Nov. 2026 
 
-Tech Stack: JavaScript, Node.js, Express.js, EJS, HTML, CSS, MongoDB, Mongoose, MySQL 
+Tech Stack: JavaScript, Node.js, Express.js, EJS, HTML, CSS, MongoDB, Mongoose 
 
 Developed a property rental web application featuring user registration, login and property listing management. 
 
@@ -12,4 +12,6 @@ Implemented owner-based authorization to ensure users can modify only their own 
 
 Integrated property image uploads and individual property details pages. 
 
-Worked with both MongoDB and MySQL for storing, retrieving, and managing application data. 
+Worked with both MongoDB  for storing, retrieving, and managing application data. 
+
+Implemente booking functionality with availabilty and overlap check
