@@ -1,0 +1,101 @@
+
+<%- include('../partials/head') %>
+</head>
+
+<body>
+
+  <%- include('../partials/nav') %>
+
+  <main class="container mx-auto max-w-3xl mt-10 p-6">
+
+    <h1 class="text-3xl font-bold text-center mb-8">
+      Booking Availability
+    </h1>
+
+    <div class="bg-white shadow-lg rounded-xl p-6">
+
+      <h2 class="text-2xl font-semibold mb-4">
+        <%= home.houseName %>
+      </h2>
+
+      <img
+        src="<%= home.photo %>"
+        alt="<%= home.houseName %>"
+        class="w-full h-64 object-cover rounded-lg mb-6"
+      >
+
+      <div class="space-y-3">
+
+        <p>
+          <strong>Check-in:</strong> <%= checkInDate %>
+        </p>
+
+        <p>
+          <strong>Check-out:</strong> <%= checkOutDate %>
+        </p>
+
+        <p>
+          <strong>Guests:</strong> <%= guests %>
+        </p>
+
+        <p>
+          <strong>Number of nights:</strong> <%= nights %>
+        </p>
+
+        <p>
+          <strong>Price per night:</strong>
+          ₹<%= home.price.toLocaleString('en-IN') %>
+        </p>
+
+        <div class="border-t pt-4 mt-4">
+
+          <p class="text-xl font-bold">
+            Total Price(including taxes and fees):
+            ₹<%= totalPrice.toLocaleString('en-IN') %>
+          </p>
+
+        </div>
+
+      </div>
+
+
+      <% if (isAvailable) { %>
+
+        <form action="/bookings/book-now" method="POST">
+
+          <input type="hidden" name="homeId" value="<%= home._id %>">
+
+          <input type="hidden" name="checkInDate" value="<%= checkInDate %>">
+
+          <input type="hidden" name="checkOutDate" value="<%= checkOutDate %>">
+
+          <input type="hidden" name="guests" value="<%= guests %>">
+
+          <button type="submit">
+            Book Now
+          </button>
+
+        </form>
+
+      <% } else { %>
+
+        <p>Sorry, these dates are not available.</p>
+
+      <% } %>
+
+     
+
+
+      <a
+        href="/homes/<%= home._id %>"
+        class="block text-center bg-gray-800 text-white p-3 rounded-lg mt-6 hover:bg-gray-700"
+      >
+        Back to Property
+      </a>
+
+    </div>
+
+  </main>
+
+</body>
+</html>

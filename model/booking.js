@@ -7,7 +7,7 @@ const bookingSchema = mongoose.Schema({
     ref:'User',
     required:true
   },
-  homeID:{
+  homeId:{
     type:mongoose.Schema.Types.ObjectId,
     ref:'Home',
     required:true
@@ -36,3 +36,5 @@ const bookingSchema = mongoose.Schema({
   }
 },{timestamps:true}
 )
+const Booking = mongoose.model('Booking',bookingSchema);
+module.exports = Booking;

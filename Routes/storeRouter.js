@@ -9,6 +9,8 @@ storeRouter.get("/favourites",storeController.getFavouriteList);
 storeRouter.get("/homes/:homeId",storeController.getHomeDetails);
 storeRouter.post("/favourites",storeController.postAddFavourite);
 storeRouter.post("/delete-favourite/:homeId",storeController.postDeleteFavourite);
+storeRouter.post("/bookings/check-availability",storeController.postCheckAvailability);
+storeRouter.post("/bookings/book-now", storeController.postBookNow);
 // storeRouter.get("/rules/:homeId",storeController.getHouseRules);
 
 
