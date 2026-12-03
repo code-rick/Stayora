@@ -1,4 +1,4 @@
-# Stayora – Property Rental & Listing Management Platform	                       Jun. 2026 – Nov. 2026 
+# Stayora – Property Rental & Listing Management Platform	                       
 
 Tech Stack: JavaScript, Node.js, Express.js, EJS, HTML, CSS, MongoDB, Mongoose 
 
